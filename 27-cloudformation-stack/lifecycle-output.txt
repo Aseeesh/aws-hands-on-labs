@@ -1,0 +1,32 @@
+##### 1. create
+== CREATE change set for lab-27-lifecycle-test (VersioningStatus=Suspended)
+---------------------------------------------------
+|                DescribeChangeSet                |
++-----+---------+------------------------+--------+
+|  Add|  Bucket |  AWS::S3::Bucket       |  None  |
+|  Add|  Table  |  AWS::DynamoDB::Table  |  None  |
++-----+---------+------------------------+--------+
+CREATE_COMPLETE
+TableName	lab-27-lifecycle-test-Table-O5L7SOBH3OQG
+BucketName	lab-27-lifecycle-test-bucket-tv7wgzsw4hwa
+##### 2. update: turn versioning on
+== UPDATE change set for lab-27-lifecycle-test (VersioningStatus=Enabled)
+--------------------------------------------------
+|                DescribeChangeSet               |
++--------+---------+-------------------+---------+
+|  Modify|  Bucket |  AWS::S3::Bucket  |  False  |
++--------+---------+-------------------+---------+
+UPDATE_COMPLETE
+TableName	lab-27-lifecycle-test-Table-O5L7SOBH3OQG
+BucketName	lab-27-lifecycle-test-bucket-tv7wgzsw4hwa
+bucket versioning: Enabled
+public access block: True	True	True	True
+##### 3. same update again (expect: not applied)
+== UPDATE change set for lab-27-lifecycle-test (VersioningStatus=Enabled)
+The submitted information didn't contain changes. Submit different information to create a change set.
+Change set not applied.
+(exit 1 as expected)
+##### 4. delete
+lab-27-lifecycle-test deleted
+bucket check: head-bucket now fails
+ResourceNotFoundException

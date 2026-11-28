@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lab 20 - Step Functions order workflow with branching, retry and error handling
+
+Resources:
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - { Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: "sts:AssumeRole" }
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/lab-20-validate-order
+      RetentionInDays: 14
+
+  ValidateFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: lab-20-validate-order
+      Runtime: python3.13
+      Handler: index.handler
+      Role: !GetAtt LambdaRole.Arn
+      Timeout: 10
+      Code:
+        ZipFile: |
+          class InvalidOrder(Exception):
+              pass
+
+          class TransientError(Exception):
+              pass
+
+          def handler(event, context):
+              if event.get("simulate") == "transient":  # test hook to exercise Retry
+                  raise TransientError("simulated temporary failure")
+              amount = event.get("amount")
+              if not event.get("order_id") or type(amount) not in (int, float) or amount <= 0:
+                  raise InvalidOrder("order_id and a positive amount are required")
+              return {"order_id": event["order_id"], "amount": amount}
+
+  StateMachineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - { Effect: Allow, Principal: { Service: states.amazonaws.com }, Action: "sts:AssumeRole" }
+      Policies:
+        - PolicyName: invoke-validate-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: "lambda:InvokeFunction", Resource: !GetAtt ValidateFunction.Arn }
+
+  StateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: lab-20-order-workflow
+      RoleArn: !GetAtt StateMachineRole.Arn
+      DefinitionString: !Sub |
+        {
+          "StartAt": "ValidateOrder",
+          "States": {
+            "ValidateOrder": {
+              "Type": "Task",
+              "Resource": "${ValidateFunction.Arn}",
+              "Retry": [{"ErrorEquals": ["TransientError"], "IntervalSeconds": 2, "MaxAttempts": 2, "BackoffRate": 2}],
+              "Catch": [
+                {"ErrorEquals": ["InvalidOrder"], "Next": "OrderRejected"},
+                {"ErrorEquals": ["States.ALL"], "Next": "ProcessingFailed"}
+              ],
+              "Next": "CheckAmount"
+            },
+            "CheckAmount": {
+              "Type": "Choice",
+              "Choices": [{"Variable": "$.amount", "NumericGreaterThan": 1000, "Next": "FlagForReview"}],
+              "Default": "AutoApprove"
+            },
+            "FlagForReview": {"Type": "Pass", "Result": "NEEDS_REVIEW", "ResultPath": "$.decision", "End": true},
+            "AutoApprove": {"Type": "Pass", "Result": "APPROVED", "ResultPath": "$.decision", "End": true},
+            "OrderRejected": {"Type": "Fail", "Error": "InvalidOrder", "Cause": "The order did not pass validation"},
+            "ProcessingFailed": {"Type": "Fail", "Error": "ProcessingFailed", "Cause": "Validation could not be completed"}
+          }
+        }
+
+Outputs:
+  StateMachineArn:
+    Value: !Ref StateMachine

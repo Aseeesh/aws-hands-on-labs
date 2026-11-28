@@ -1,0 +1,13 @@
+== upload: two files under uploads/ (one name has a space), one outside it
+== table rows
+--------------------------------------------------------------------------------
+|                                     Scan                                     |
++-----------------------------+-----+-------------+----------------------------+
+|  uploads/hello.txt          |  18 |  text/plain |  2026-11-27T02:43:55.587Z  |
+|  uploads/monthly report.csv |  19 |  text/csv   |  2026-11-27T02:43:56.070Z  |
++-----------------------------+-----+-------------+----------------------------+
+PASS hello.txt saved
+PASS name with a space decoded
+PASS file outside uploads/ ignored
+== upload hello.txt again: row count must not change
+PASS no duplicate (2 rows)

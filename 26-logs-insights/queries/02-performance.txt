@@ -1,0 +1,2 @@
+filter @type = "REPORT"
+| stats count(*) as invocations, avg(@duration) as avg_ms, pct(@duration, 95) as p95_ms, max(@maxMemoryUsed / 1000000) as max_mem_mb by @log

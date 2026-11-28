@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lab 29 - GitHub Actions OIDC role that can upload to one S3 prefix
+
+Parameters:
+  GitHubSubject:
+    Type: String
+    Description: >-
+      Exact OIDC sub claim for the one allowed repository and branch.
+      Older format repo:OWNER/REPO:ref:refs/heads/main
+      or immutable format repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main
+    AllowedPattern: '^repo:[A-Za-z0-9_.-]+(@[0-9]+)?/[A-Za-z0-9_.-]+(@[0-9]+)?:ref:refs/heads/[A-Za-z0-9_./-]+$'
+    ConstraintDescription: Must name one repository and one branch, with no wildcards.
+  ExistingProviderArn:
+    Type: String
+    Default: ""
+    Description: Leave blank to create the GitHub provider. An account can have only one per URL.
+
+Conditions:
+  CreateProvider: !Equals [!Ref ExistingProviderArn, ""]
+
+Resources:
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [CreateProvider, !Ref GitHubProvider, !Ref ExistingProviderArn]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "token.actions.githubusercontent.com:aud": sts.amazonaws.com
+                "token.actions.githubusercontent.com:sub": !Ref GitHubSubject
+      Policies:
+        - PolicyName: upload-site-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: "s3:PutObject", Resource: !Sub "${Bucket.Arn}/site/*" }
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn
+  BucketName:
+    Value: !Ref Bucket

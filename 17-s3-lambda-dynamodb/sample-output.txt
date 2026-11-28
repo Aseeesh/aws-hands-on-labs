@@ -1,0 +1,17 @@
+== 1. Private S3 bucket: lab-17-uploads-a2c5ac
+http://lab-17-uploads-a2c5ac.s3.amazonaws.com/
+== 2. DynamoDB table (on-demand)
+lab-17-file-metadata
+== 3. Least-privilege role
+lab-17-lambda-role
+== 4. Lambda function
+------------------------------------
+|          CreateFunction          |
++-------------------+--------------+
+|       Name        |   Runtime    |
++-------------------+--------------+
+|  lab-17-processor |  python3.13  |
++-------------------+--------------+
+== 5. Allow only this bucket (in this account) to invoke the function
+== 6. S3 notification for uploads/
+Deployed. Run verify.sh to test it.

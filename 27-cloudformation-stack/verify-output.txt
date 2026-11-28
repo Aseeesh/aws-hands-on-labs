@@ -1,0 +1,8 @@
+== status: UPDATE_COMPLETE
+-------------------------------------------------------
+|                 ListStackResources                  |
++--------+------------------------+-------------------+
+|  Bucket|  AWS::S3::Bucket       |  UPDATE_COMPLETE  |
+|  Table |  AWS::DynamoDB::Table  |  CREATE_COMPLETE  |
++--------+------------------------+-------------------+
+== drift: IN_SYNC

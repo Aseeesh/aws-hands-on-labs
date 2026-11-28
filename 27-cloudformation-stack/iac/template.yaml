@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lab 27 - private S3 bucket and on-demand DynamoDB table
+
+Parameters:
+  VersioningStatus:
+    Type: String
+    Default: Suspended
+    AllowedValues: [Enabled, Suspended]
+    Description: S3 versioning. Change it to practise a stack update.
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: !Ref VersioningStatus
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - { Key: Project, Value: aws-hands-on-labs }
+        - { Key: Lab, Value: "27" }
+
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      # No TableName: CloudFormation generates a unique one, so test copies can't collide.
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: id, KeyType: HASH }
+      Tags:
+        - { Key: Project, Value: aws-hands-on-labs }
+        - { Key: Lab, Value: "27" }
+
+Outputs:
+  BucketName:
+    Value: !Ref Bucket
+  TableName:
+    Value: !Ref Table

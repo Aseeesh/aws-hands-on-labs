@@ -1,0 +1,4 @@
+filter job = "lab-17-processor"
+| fields saved.object_key, saved.size_bytes, saved.content_type
+| sort @timestamp desc
+| limit 20

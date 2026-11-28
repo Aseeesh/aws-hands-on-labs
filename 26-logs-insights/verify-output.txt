@@ -1,0 +1,41 @@
+=== 01-recent-errors
+(0 rows; scanned 156309 bytes, matched 0 records)
+=== 02-performance
+@log=<ACCOUNT_ID>:/aws/lambda/lab-19-heartbeat  invocations=288  avg_ms=30.0265  p95_ms=65.5563  max_mem_mb=32
+@log=<ACCOUNT_ID>:/aws/lambda/lab-17-processor  invocations=3  avg_ms=444.2367  p95_ms=534.61  max_mem_mb=96
+(2 rows; scanned 156309 bytes, matched 291 records)
+=== 03-cold-starts
+@log=<ACCOUNT_ID>:/aws/lambda/lab-19-heartbeat  invocations=288  cold_starts=14  avg_init_ms=77.8557
+@log=<ACCOUNT_ID>:/aws/lambda/lab-17-processor  invocations=3  cold_starts=2  avg_init_ms=511.185
+(2 rows; scanned 156309 bytes, matched 291 records)
+=== 04-runs-per-hour
+hour=2026-11-27 18:00:00.000  runs=11
+hour=2026-11-27 17:00:00.000  runs=12
+hour=2026-11-27 16:00:00.000  runs=12
+hour=2026-11-27 15:00:00.000  runs=12
+hour=2026-11-27 14:00:00.000  runs=12
+hour=2026-11-27 13:00:00.000  runs=12
+hour=2026-11-27 12:00:00.000  runs=12
+hour=2026-11-27 11:00:00.000  runs=12
+hour=2026-11-27 10:00:00.000  runs=12
+hour=2026-11-27 09:00:00.000  runs=12
+hour=2026-11-27 08:00:00.000  runs=12
+hour=2026-11-27 07:00:00.000  runs=12
+hour=2026-11-27 06:00:00.000  runs=12
+hour=2026-11-27 05:00:00.000  runs=12
+hour=2026-11-27 04:00:00.000  runs=12
+hour=2026-11-27 03:00:00.000  runs=12
+hour=2026-11-27 02:00:00.000  runs=12
+hour=2026-11-27 01:00:00.000  runs=12
+hour=2026-11-27 00:00:00.000  runs=12
+hour=2026-11-26 23:00:00.000  runs=12
+hour=2026-11-26 22:00:00.000  runs=12
+hour=2026-11-26 21:00:00.000  runs=12
+hour=2026-11-26 20:00:00.000  runs=12
+hour=2026-11-26 19:00:00.000  runs=12
+(24 rows; scanned 156309 bytes, matched 288 records)
+=== 05-json-fields
+saved.object_key=uploads/hello.txt  saved.size_bytes=18  saved.content_type=text/plain
+saved.object_key=uploads/monthly report.csv  saved.size_bytes=19  saved.content_type=text/csv
+saved.object_key=uploads/hello.txt  saved.size_bytes=18  saved.content_type=text/plain
+(3 rows; scanned 156309 bytes, matched 3 records)

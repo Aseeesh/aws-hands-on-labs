@@ -1,0 +1,4 @@
+fields @timestamp, @log, @message
+| filter @message like /(?i)(error|exception|task timed out)/
+| sort @timestamp desc
+| limit 20

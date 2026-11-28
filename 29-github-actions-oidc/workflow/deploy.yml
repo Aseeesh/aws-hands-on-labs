@@ -1,0 +1,26 @@
+# Copy to .github/workflows/lab-29-deploy.yml at the ROOT of the repository.
+name: lab-29-deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["29-github-actions-oidc/src/**"]
+
+permissions:
+  id-token: write   # lets the job request an OIDC token
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.LAB29_ROLE_ARN }}
+          aws-region: ap-southeast-2
+          mask-aws-account-id: true
+      - name: Upload the file
+        env:
+          BUCKET: ${{ vars.LAB29_BUCKET }}
+        run: aws s3 cp 29-github-actions-oidc/src/index.html "s3://$BUCKET/site/index.html"

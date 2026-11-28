@@ -1,0 +1,2 @@
+filter @type = "REPORT"
+| stats count(*) as invocations, count(@initDuration) as cold_starts, avg(@initDuration) as avg_init_ms by @log

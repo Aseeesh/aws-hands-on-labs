@@ -1,0 +1,19 @@
+== CREATE change set for lab-27-stack (VersioningStatus=Suspended)
+---------------------------------------------------
+|                DescribeChangeSet                |
++-----+---------+------------------------+--------+
+|  Add|  Bucket |  AWS::S3::Bucket       |  None  |
+|  Add|  Table  |  AWS::DynamoDB::Table  |  None  |
++-----+---------+------------------------+--------+
+CREATE_COMPLETE
+TableName	lab-27-stack-Table-DDPGKIVCZCNL
+BucketName	lab-27-stack-bucket-xgig8zyw1ynu
+== UPDATE change set for lab-27-stack (VersioningStatus=Enabled)
+--------------------------------------------------
+|                DescribeChangeSet               |
++--------+---------+-------------------+---------+
+|  Modify|  Bucket |  AWS::S3::Bucket  |  False  |
++--------+---------+-------------------+---------+
+UPDATE_COMPLETE
+TableName	lab-27-stack-Table-DDPGKIVCZCNL
+BucketName	lab-27-stack-bucket-xgig8zyw1ynu

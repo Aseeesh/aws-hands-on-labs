@@ -1,0 +1,4 @@
+filter job = "lab-19-heartbeat"
+| stats count(*) as runs by bin(1h) as hour
+| sort hour desc
+| limit 24

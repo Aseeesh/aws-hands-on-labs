@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageLab20StateMachine",
+      "Effect": "Allow",
+      "Action": [
+        "states:CreateStateMachine", "states:DescribeStateMachine", "states:UpdateStateMachine",
+        "states:DeleteStateMachine", "states:StartExecution", "states:TagResource",
+        "states:UntagResource", "states:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:states:ap-southeast-2:<ACCOUNT_ID>:stateMachine:lab-20-*"
+    },
+    {
+      "Sid": "ReadLab20Executions",
+      "Effect": "Allow",
+      "Action": ["states:DescribeExecution", "states:GetExecutionHistory"],
+      "Resource": "arn:aws:states:ap-southeast-2:<ACCOUNT_ID>:execution:lab-20-*:*"
+    }
+  ]
+}
