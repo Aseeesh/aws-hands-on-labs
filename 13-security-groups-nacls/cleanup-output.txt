@@ -1,0 +1,13 @@
+Lab 13 resources deleted
+== independent check after cleanup
+instance state: terminated
+remaining vpcs tagged/named for lab 13: 0
+remaining subnets tagged/named for lab 13: 0
+remaining security-groups tagged/named for lab 13: 0
+remaining network-acls tagged/named for lab 13: 0
+remaining route-tables tagged/named for lab 13: 0
+remaining internet-gateways tagged/named for lab 13: 0
+remaining volumes tagged/named for lab 13: 0
+remaining network-interfaces tagged/named for lab 13: 0
+network interfaces in the lab VPC: 0
+VPCs left: 10.20.0.0/16	172.31.0.0/16

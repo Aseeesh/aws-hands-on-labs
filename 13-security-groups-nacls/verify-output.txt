@@ -1,0 +1,13 @@
+== Part 1: baseline (default NACL allows everything)
+PASS (reachable) 1. security group allows port 80
+== Part 2: NACLs are stateless
+PASS (blocked)   2. custom NACL allows port 80 in, nothing out
+PASS (reachable) 3. added outbound allow for the client's temporary ports
+== Part 3: NACL rules are checked in number order; the first match wins
+PASS (blocked)   4. deny is rule 90, allow is rule 100
+PASS (reachable) 5. same deny moved to rule 110
+== Part 4: security groups
+PASS (blocked)   6. NACL allows, but the security group has no inbound rule
+security group outbound rules now: 0
+PASS (reachable) 7. security group has NO outbound rules; replies still leave (stateful)
+All 7 checks passed.

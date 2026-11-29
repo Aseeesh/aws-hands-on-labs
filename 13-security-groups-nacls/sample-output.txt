@@ -1,0 +1,4 @@
+== 1. VPC, public subnet, internet gateway, route
+== 2. Security group: port 80 from your address only
+== 3. t3.micro web server (no key pair, no IAM role, IMDSv2 only)
+Deployed. The instance is billing now. Run verify.sh, then cleanup.sh.
