@@ -2,7 +2,7 @@
 
 **Level:** Intermediate | **Cost:** expected to be about $0 for a few test runs | **Region:** `ap-southeast-2` (Sydney)
 
-**Not deployed yet.** The lab user was denied `states:ListStateMachines`. Nothing here has been tested in AWS.
+**Status: draft, not deployed.** The template and scripts are written, but the workflow has not run in AWS. Deployment is waiting on Step Functions permissions.
 
 ## What you'll build
 An order workflow: validate with Lambda, flag amounts over 1000 for review, approve the rest, reject invalid orders, and retry a temporary error.

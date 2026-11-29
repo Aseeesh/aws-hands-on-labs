@@ -1,19 +1,34 @@
 # AWS Hands-On Labs
 
-Practical, beginner-friendly AWS projects. Every lab was **actually built and tested in a real AWS account**, with console screenshots, CLI commands, and Infrastructure-as-Code, followed by a verified cleanup.
+Practical AWS projects covering storage, compute, networking, databases, serverless, monitoring and infrastructure as code. Each lab marked **Done** was built in a real AWS account and has a written guide and cleanup instructions. Most include console screenshots, and many include scripts and saved test output. Labs marked **Drafted** have code that has not been deployed, and **Planned** labs are not started.
+
+## Highlights
+
+| Lab | What it shows |
+|---|---|
+| [Security groups vs NACLs](13-security-groups-nacls/README.md) | Seven scripted tests of stateful and stateless filtering and rule order, then cleanup with a deletion check |
+| [S3 upload → Lambda → DynamoDB](17-s3-lambda-dynamodb/README.md) | Event-driven pipeline with a least-privilege role and a repeat-upload test |
+| [CloudFormation stack](27-cloudformation-stack/README.md) | Change sets, updates and drift detection |
+| [CloudWatch dashboard and alarms](25-cloudwatch-dashboard-alarms/README.md) | A dashboard, plus an alarm test showing ALARM and then OK |
+
+**Live demos** (all responded on 30 November 2026; they may be taken down later to control costs):
+[HTTPS site on CloudFront](https://d23hiuudbdw9h9.cloudfront.net/) ([lab 06](06-cloudfront-s3/README.md)) ·
+[REST API](https://rdsu03czfa.execute-api.ap-southeast-2.amazonaws.com/prod/hello?name=Visitor) ([lab 10](10-lambda-api-gateway/README.md)) ·
+[S3 static website](http://lab-04-static-site-c1f231.s3-website-ap-southeast-2.amazonaws.com) ([lab 04](04-s3-static-website/README.md))
 
 > Region used: `ap-southeast-2` (Sydney). All resources are prefixed `lab-` and tagged `Project=aws-hands-on-labs`.
 
 ## How to use this repo
 
-Each lab folder follows the same layout. Start at Track 0 and work down.
+Lab folders follow the layout below; not every lab needs every part.
 
 ```
 NN-lab-name/
 ├── README.md        # step-by-step guide (console + CLI)
 ├── architecture.md  # diagram
 ├── screenshots/     # numbered console screenshots
-├── iac/             # Terraform / CloudFormation
+├── scripts/         # deploy, verify, cleanup, if any
+├── iac/             # CloudFormation, if any
 ├── src/             # code, if any
 └── cleanup.md       # delete everything, avoid charges
 ```
@@ -36,7 +51,7 @@ Start from [`_template/`](_template/README.md) to add a lab.
 | 10 | Compute | [Lambda + API Gateway REST API](10-lambda-api-gateway/README.md) | Lambda, API Gateway | Beginner | Done |
 | 11 | Compute | Container on ECS Fargate | ECS, ECR | Intermediate | Planned |
 | 12 | Networking | [Custom VPC](12-custom-vpc/README.md) | VPC | Intermediate | Done |
-| 13 | Networking | Security groups vs NACLs | VPC | Intermediate | Planned |
+| 13 | Networking | [Security groups vs NACLs](13-security-groups-nacls/README.md) | VPC, EC2 | Intermediate | Done (no screenshots) |
 | 14 | Networking | Route 53 custom domain | Route 53 | Intermediate | Planned |
 | 15 | Databases | RDS in a private subnet | RDS | Intermediate | Planned |
 | 16 | Databases | [DynamoDB CRUD with Python](16-dynamodb-crud/README.md) | DynamoDB | Beginner | Done |
@@ -60,5 +75,5 @@ Start from [`_template/`](_template/README.md) to add a lab.
 ## Ground rules
 
 - No secrets, keys, or account IDs committed. Screenshots are redacted.
-- Every lab ends with a cleanup that was run and verified.
+- Every completed lab documents how to delete its resources. Some are left running as demos; each lab's README says what was live when it was written.
 - Cost for each lab is stated at the top of its README.
