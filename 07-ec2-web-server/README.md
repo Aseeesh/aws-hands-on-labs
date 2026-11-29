@@ -2,7 +2,7 @@
 
 **Level:** Beginner | **Time:** ~20 min | **Cost:** `t3.micro` is about $0.01/hour (roughly $9/month while running); the free tier may cover it | **Region:** `ap-southeast-2` (Sydney)
 
-**Live in AWS:** http://16.178.132.21/ (plain HTTP, running on instance `lab-07-web-server`). The public IP changes if the instance is stopped and started, so if the link is dead, use the Verify checklist.
+**Demo offline:** instance `lab-07-web-server` was stopped on 30 November 2026 to save compute costs. It has not been deleted, and its disk still bills. The screenshots and saved output show it while running.
 
 ## What you'll build
 A real virtual server (EC2) that installs and starts the **nginx** web server by itself on first boot and serves a page showing which instance answered. It is locked down: only web traffic (port 80) is allowed in, no SSH port is open, and the modern metadata service (IMDSv2) is required.
@@ -57,14 +57,16 @@ curl http://<public-ip>/
 The page shows the instance ID, Availability Zone and instance type, read from the metadata service. Output: [`sample-output.txt`](sample-output.txt).
 
 ## Verify in AWS
-- [ ] **Live site:** open http://16.178.132.21/ → *"Hello from Amazon EC2"* with the instance ID `i-06c25971f9973654b`, zone `ap-southeast-2b`
+The checks for the live page, running state and SSH need a running server. To restart it, use **EC2 → Instances → `lab-07-web-server` → Instance state → Start instance**. It gets a new public IP; use that in place of `<public-ip>`. The restart has not been tested. The [setup script](src/user-data.sh) runs on first boot only.
+
+- [ ] **Live site:** open `http://<public-ip>/` → *"Hello from Amazon EC2"* with the instance ID `i-06c25971f9973654b`, zone `ap-southeast-2b`
 - [ ] **Instance is running:** EC2 → Instances → `lab-07-web-server` → *Running*, type `t3.micro`. CLI: `aws ec2 describe-instances --filters Name=tag:Name,Values=lab-07-web-server --query 'Reservations[].Instances[].State.Name'`
 - [ ] **Only HTTP is allowed in:** Security Groups → `lab-07-web-sg` → Inbound rules shows one rule, TCP 80
-- [ ] **SSH is closed:** `nc -zv -w 3 16.178.132.21 22` times out (shown in [`verify-output.txt`](verify-output.txt))
+- [ ] **SSH is closed:** `nc -zv -w 3 <public-ip> 22` times out (shown in [`verify-output.txt`](verify-output.txt))
 - [ ] **IMDSv2 required:** instance details → *IMDSv2: Required*
 
 ## Clean up
-See [cleanup.md](cleanup.md). **This lab costs money while running**, so terminate it when you're done showing it.
+See [cleanup.md](cleanup.md). **A running server costs money, and a stopped server's disk still does.** Terminate it when you no longer need it.
 
 ## What I learned / common errors
 - **The site doesn't load right after launch:** user data takes a minute or two to finish. The deploy script polls until it gets HTTP 200.
