@@ -1,0 +1,17 @@
+Lab 29 test runs, 2026-11-29 (UTC). Summarized from `gh run view`.
+Repository: Aseeesh/aws-hands-on-labs   Runs: /actions/runs/<id>
+
+1. Manual run on main                         -> success
+   https://github.com/Aseeesh/aws-hands-on-labs/actions/runs/46309589343
+   "Assuming role with OIDC" ... "Authenticated"; file uploaded to site/index.html (83 bytes)
+
+2. Manual run on temporary branch lab-29-denied-test (same code) -> failure, as intended
+   https://github.com/Aseeesh/aws-hands-on-labs/actions/runs/46309661278
+   Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity
+   Failed after 12 attempts; upload step skipped. The branch was deleted afterwards.
+
+3. Push to main changing src/index.html       -> started automatically, success
+   https://github.com/Aseeesh/aws-hands-on-labs/actions/runs/46309782086
+   Object size in bucket afterwards: 149 bytes, same as the local file
+
+The AWS account ID was not found in any of the three run logs.
