@@ -41,7 +41,7 @@ Start from [`_template/`](_template/README.md) to add a lab.
 
 | # | Track | Lab | Services | Level | Status |
 |---|---|---|---|---|---|
-| 01 | Foundations | Secure a new account (MFA, budget alarm) | IAM, Budgets | Beginner | Planned |
+| 01 | Foundations | [Secure a new account (MFA, budget alarm)](01-secure-account/README.md) | IAM, Budgets | Beginner | Audit only: fixes not applied |
 | 02 | Foundations | IAM users, groups, roles, least-privilege | IAM | Beginner | Planned |
 | 03 | Foundations | AWS CLI setup | CLI, STS | Beginner | Planned |
 | 04 | Storage | [S3 static website](04-s3-static-website/README.md) | S3 | Beginner | Done |

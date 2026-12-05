@@ -1,0 +1,16 @@
+== Root account
+root MFA enabled (1 = yes): 0
+root access keys present (0 = good): 0
+
+== Password policy
+none set (AWS defaults apply)
+
+== IAM users (numbered)
+user 1: console login=no, MFA devices=0, active access keys=2
+user 2: console login=no, MFA devices=0, active access keys=1
+user 3: console login=no, MFA devices=0, active access keys=1
+
+== Budgets (limits only)
+budget: 10.0	USD	MONTHLY
+budget: 20.0	USD	MONTHLY
+
