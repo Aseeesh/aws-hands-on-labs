@@ -1,0 +1,5 @@
+PASS small-order: status=SUCCEEDED ended_at=AutoApprove lambda_attempts=1
+PASS limit-order: status=SUCCEEDED ended_at=AutoApprove lambda_attempts=1
+PASS large-order: status=SUCCEEDED ended_at=FlagForReview lambda_attempts=1
+PASS invalid-order: status=FAILED ended_at=OrderRejected lambda_attempts=1
+PASS retry-order: status=FAILED ended_at=ProcessingFailed lambda_attempts=3

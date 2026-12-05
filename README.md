@@ -1,6 +1,6 @@
 # AWS Hands-On Labs
 
-Practical AWS projects covering storage, compute, networking, databases, serverless, monitoring and infrastructure as code. Each lab marked **Done** was built in a real AWS account and has a written guide and cleanup instructions. Most include console screenshots, and many include scripts and saved test output. Labs marked **Drafted** have code that has not been deployed, and **Planned** labs are not started.
+Practical AWS projects covering storage, compute, networking, databases, serverless, monitoring and infrastructure as code. Each lab marked **Done** was built in a real AWS account and has a written guide and cleanup instructions. Most include console screenshots, and many include scripts and saved test output. **Planned** labs are not started.
 
 ## Highlights
 
@@ -60,7 +60,7 @@ Start from [`_template/`](_template/README.md) to add a lab.
 | 17 | Serverless | [S3 upload → Lambda → DynamoDB](17-s3-lambda-dynamodb/README.md) | S3, Lambda, DynamoDB | Intermediate | Done |
 | 18 | Serverless | [SNS to SQS fan-out with filtering and DLQ](18-sqs-sns-fanout/README.md) | SQS, SNS | Intermediate | Done |
 | 19 | Serverless | [Scheduled job with EventBridge and Lambda](19-eventbridge-scheduled-lambda/README.md) | EventBridge, Lambda | Beginner | Done |
-| 20 | Serverless | [Step Functions workflow](20-step-functions/README.md) | Step Functions | Intermediate | Drafted, not deployed |
+| 20 | Serverless | [Step Functions workflow](20-step-functions/README.md) | Step Functions | Intermediate | Done |
 | 21 | Security | KMS encryption | KMS | Intermediate | Planned |
 | 22 | Security | Secrets Manager with Lambda | Secrets Manager | Intermediate | Planned |
 | 23 | Security | WAF | WAF | Intermediate | Planned |
