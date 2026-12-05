@@ -53,6 +53,13 @@ All three checks passed ([`verify-output.txt`](verify-output.txt), with links to
 - [x] The same workflow on another branch is refused with `Not authorized to perform sts:AssumeRoleWithWebIdentity`, and the upload is skipped
 - [x] Pushing a change to `src/` on `main` starts the workflow and updates the file
 
+## Screenshots
+The repository's Actions page after the three test runs (GitHub screenshot, cropped to the run list). Run #2 is the **intentional failure**: the same workflow started from a different branch (`lab-29-denied-test`) is refused by AWS, which is what the limit is meant to do. Runs #1 (main, manual) and #3 (a push to `main`) succeeded.
+
+![GitHub Actions runs for lab 29](screenshots/01-actions-runs.png)
+
+There are no AWS console screenshots for this lab; the console was not available when it was built.
+
 ## Clean up
 See [cleanup.md](cleanup.md).
 
