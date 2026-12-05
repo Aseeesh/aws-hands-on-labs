@@ -7,6 +7,7 @@ Practical AWS projects covering storage, compute, networking, databases, serverl
 | Lab | What it shows |
 |---|---|
 | [GitHub Actions → AWS via OIDC](29-github-actions-oidc/README.md) | Deployment with no stored AWS keys, limited to one branch; tested that another branch is refused |
+| [Terraform VPC + EC2](28-terraform-vpc-ec2/README.md) | Plan, apply, drift detection and destroy, with a deletion check |
 | [Security groups vs NACLs](13-security-groups-nacls/README.md) | Seven scripted tests of stateful and stateless filtering and rule order, then cleanup with a deletion check |
 | [S3 upload → Lambda → DynamoDB](17-s3-lambda-dynamodb/README.md) | Event-driven pipeline with a least-privilege role and a repeat-upload test |
 | [CloudFormation stack](27-cloudformation-stack/README.md) | Change sets, updates and drift detection |
@@ -67,7 +68,7 @@ Start from [`_template/`](_template/README.md) to add a lab.
 | 25 | Monitoring | [CloudWatch dashboard and alarms](25-cloudwatch-dashboard-alarms/README.md) | CloudWatch | Beginner | Done |
 | 26 | Monitoring | [Logs Insights queries](26-logs-insights/README.md) | CloudWatch Logs | Intermediate | Done |
 | 27 | IaC / CI-CD | [CloudFormation stack](27-cloudformation-stack/README.md) | CloudFormation | Intermediate | Done |
-| 28 | IaC / CI-CD | Terraform VPC + EC2 | Terraform | Intermediate | Planned |
+| 28 | IaC / CI-CD | [Terraform VPC + EC2](28-terraform-vpc-ec2/README.md) | Terraform, VPC, EC2 | Intermediate | Done |
 | 29 | IaC / CI-CD | [GitHub Actions → AWS via OIDC](29-github-actions-oidc/README.md) | IAM, GitHub Actions | Intermediate | Done |
 | 30 | IaC / CI-CD | CodePipeline | CodePipeline | Intermediate | Planned |
 | 31 | AI | Bedrock chatbot | Bedrock | Intermediate | Planned |

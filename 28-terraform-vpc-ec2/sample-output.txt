@@ -1,0 +1,28 @@
+Success! The configuration is valid.
+  # aws_instance.web will be created
+  # aws_internet_gateway.lab will be created
+  # aws_route_table.public will be created
+  # aws_route_table_association.public will be created
+  # aws_security_group.web will be created
+  # aws_subnet.public will be created
+  # aws_vpc.lab will be created
+  # aws_vpc_security_group_ingress_rule.http will be created
+Plan: 8 to add, 0 to change, 0 to destroy.
+aws_vpc.lab: Creating...
+aws_vpc.lab: Creation complete after 2s
+aws_internet_gateway.lab: Creating...
+aws_security_group.web: Creating...
+aws_subnet.public: Creating...
+aws_internet_gateway.lab: Creation complete after 0s
+aws_route_table.public: Creating...
+aws_subnet.public: Creation complete after 1s
+aws_route_table.public: Creation complete after 1s
+aws_route_table_association.public: Creating...
+aws_route_table_association.public: Creation complete after 0s
+aws_security_group.web: Creation complete after 2s
+aws_vpc_security_group_ingress_rule.http: Creating...
+aws_instance.web: Creating...
+aws_vpc_security_group_ingress_rule.http: Creation complete after 0s
+aws_instance.web: Creation complete after 12s
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.
+Deployed. The server is billing now. Run verify.sh, then cleanup.sh.

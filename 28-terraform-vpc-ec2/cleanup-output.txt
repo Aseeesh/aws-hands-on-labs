@@ -1,0 +1,22 @@
+Plan: 0 to add, 0 to change, 8 to destroy.
+aws_vpc_security_group_ingress_rule.http: Destruction complete after 0s
+aws_instance.web: Destruction complete after 30s
+aws_route_table_association.public: Destruction complete after 0s
+aws_security_group.web: Destruction complete after 1s
+aws_subnet.public: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.lab: Destruction complete after 0s
+aws_vpc.lab: Destruction complete after 1s
+Destroy complete! Resources: 8 destroyed.
+== independent check after destroy
+resources left in Terraform state: 0
+instance state: terminated
+remaining vpcs tagged for lab 28: 0
+remaining subnets tagged for lab 28: 0
+remaining security-groups tagged for lab 28: 0
+remaining route-tables tagged for lab 28: 0
+remaining internet-gateways tagged for lab 28: 0
+remaining volumes tagged for lab 28: 0
+remaining network-interfaces tagged for lab 28: 0
+network interfaces in the lab VPC: 0
+VPCs left: 10.20.0.0/16	172.31.0.0/16

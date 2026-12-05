@@ -1,0 +1,15 @@
+== 1. The web page answers
+PASS page reachable
+== 2. Planning again finds nothing to change
+PASS no changes
+== 3. A change made outside Terraform is detected
+  # aws_instance.web will be updated in-place
+          ~ "Name" = "changed-by-hand" -> "lab-28-web"
+          ~ "Name"    = "changed-by-hand" -> "lab-28-web"
+Plan: 0 to add, 1 to change, 0 to destroy.
+PASS drift detected
+== 4. Applying restores what the code says
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+PASS name tag restored
+PASS no changes after restore
+All checks passed.
